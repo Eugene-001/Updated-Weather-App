@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="hello-section flex flex-col sm:flex-row justify-between p-4 sm:p-6 bg-sky-950 m-3 sm:m-6 rounded-lg gap-4 sm:gap-0">
+        <div class="header-body text-white" >
+            <div class="head font-bold text-base sm:text-lg">
+                Good Morning Eu.
+            </div>
+
+            <div class="body-text text-sm sm:text-base">
+                What is the weather looking like today..?
+            </div>
+        </div>
+
+        <div class="profile-photo">
+            <img src="Weather App/Avatar.svg" alt="" class="w-12 h-12 sm:w-auto sm:h-auto">
+        </div>
+    </div>
+
+    <div class="weather-section flex flex-col lg:flex-row gap-4 m-3 sm:m-6 rounded-lg">
+        <div class="left-section bg-sky-950 w-full rounded-lg min-h-[400px] lg:min-h-[600px]">
+           <div class="input-div flex justify-between p-4 sm:p-6 mt-2">
+            <input type="text" placeholder="input search area" class="input text-white border px-3 py-2 sm:px-4 sm:py-3 w-full rounded-lg text-sm sm:text-base" />
+
+           </div> 
+
+           <div class="text-section">
+                <div class="location text-center text-xl sm:text-2xl font-bold git text-white mb-2">
+                    Abuja.
+                </div>
+
+                <div class="weather-condition text-center text-white mb-4 text-sm sm:text-base">
+                    Cloudy Weather
+                </div>
+           </div>
+
+           <div class="image-section flex justify-center mb-4">
+                <img src="Rainy..svg" alt="" class="weatherImage">
+           </div>
+        </div>
+
+        <div class="right-section w-full flex flex-col gap-3 sm:gap-4 min-h-[400px] lg:min-h-[600px]">
+            <div class="sections bg-sky-950 rounded-lg flex p-3 sm:p-4 mb-2 items-center">
+                <div class="icon-text flex gap-3 sm:gap-4 items-center">
+                    <div class="icon">
+                        <img src="Weather App/Temperature..svg" alt="" class="w-6 h-6 sm:w-auto sm:h-auto">
+                    </div>
+
+                    <div class="text text-white font-bold text-base sm:text-xl">
+                        Temperature
+                    </div>
+                </div>
+
+                <div class="Temperature text-white font-bold text-base sm:text-xl ml-auto">
+                    24°C
+                </div>
+            </div>
+
+            <div class="sections bg-sky-950 rounded-lg flex p-3 sm:p-4 mb-2 items-center">
+                <div class="icon-text flex gap-3 sm:gap-4 items-center">
+                    <div class="icon">
+                        <img src="Weather App/Humidity.svg" alt="" class="w-6 h-6 sm:w-auto sm:h-auto">
+                    </div>
+
+                    <div class="text text-white font-bold text-base sm:text-xl">
+                        Humidity
+                    </div>
+                </div>
+
+                <div class="Humidity text-white font-bold text-base sm:text-xl ml-auto">
+                    65%
+                </div>
+            </div>
+
+            <div class="sections bg-sky-950 rounded-lg flex p-3 sm:p-4 mb-2 items-center">
+                <div class="icon-text flex gap-3 sm:gap-4 items-center">
+                    <div class="icon">
+                        <img src="1.svg" alt="" class="w-6 h-6 sm:w-auto sm:h-auto">
+                    </div>
+
+                    <div class="text text-white font-bold text-base sm:text-xl">
+                        Wind Speed
+                    </div>
+                </div>
+
+                <div class="Wind-speed text-white font-bold text-base sm:text-xl ml-auto">
+                    12 km/h
+                </div>
+            </div>
+
+            <div class="sections bg-sky-950 rounded-lg flex p-3 sm:p-4 mb-2 items-center">
+                <div class="icon-text flex gap-3 sm:gap-4 items-center">
+                    <div class="icon">
+                        <img src="Weather App/Pressure.svg" alt="" class="w-6 h-6 sm:w-auto sm:h-auto">
+                    </div>
+
+                    <div class="text text-white font-bold text-base sm:text-xl">
+                        Pressure
+                    </div>
+                </div>
+
+                <div class="Pressure text-white font-bold text-base sm:text-xl ml-auto">
+                    1013 hPa
+                </div>
+            </div>
+
+            <div class="sections bg-sky-950 rounded-lg flex p-3 sm:p-4 mb-2 items-center">
+                <div class="icon-text flex gap-3 sm:gap-4 items-center">
+                    <div class="icon">
+                        <img src="2.svg" alt="" class="w-6 h-6 sm:w-auto sm:h-auto">
+                    </div>
+
+                    <div class="text text-white font-bold text-base sm:text-xl">
+                        Visibility
+                    </div>
+                </div>
+
+                <div class="visibility text-white font-bold text-base sm:text-xl ml-auto">
+                    10 km
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script>
+
+        const apiKey = "baf7fcb34bd641568614bf443e128431";
+        const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+        const searchBox = document.querySelector(".input");
+        const weatherImage = document.querySelector(".weatherImage");
+
+        async function checkWeather(location){
+            const response = await fetch(apiUrl + location + `&appid=${apiKey}`) ;
+            var data = await response.json();
+
+            console.log(data);
+
+
+            document.querySelector(".location").innerHTML = data.name;
+            document.querySelector(".weather-condition").innerHTML = data.weather[0].description;
+            document.querySelector(".Temperature").innerHTML = Math.round(data.main.temp) + "°C";
+            document.querySelector(".Humidity").innerHTML =  data.main.humidity + "%";
+            document.querySelector(".Wind-speed").innerHTML = data.wind.speed + " km/h";
+            document.querySelector(".Pressure").innerHTML = data.main.pressure + " hPa";
+            document.querySelector(".visibility").innerHTML = (data.visibility / 1000) + " km";
+
+            if (data.weather[0].main == "Clear"){
+                weatherImage.src = "Sunny..svg";
+            }
+            else if (data.weather[0].main == "Clouds"){
+                weatherImage.src = "Cloudy..svg";
+            }
+            else if (data.weather[0].main == "Rain"){
+                weatherImage.src = "Rainy..svg";
+            } 
+            else if (data.weather[0].main == "Thunderstorm"){
+                weatherImage.src = "Stormy..svg";
+            }
+            else if (data.weather[0].main == "Drizzle"){
+                weatherImage.src = "Rainy..svg";
+            }
+            else if (data.weather[0].main == "Mist"){
+                weatherImage.src = "Cloudy..svg";
+            }
+
+        }
+
+
+        searchBox.addEventListener("keypress", (event)=>{
+            if(event.key === "Enter"){
+                checkWeather(searchBox.value);
+            }
+        });
+
+    </script>
+</body>
+</html>
